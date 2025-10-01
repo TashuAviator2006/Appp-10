@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Super - Aviator Signal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .ghost-title {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #ccc;
+            opacity: 0.8;
+        }
+
+        .signal-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid #00ff88;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00ff88;
+            border-radius: 4px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkbox.checked {
+            background: #00ff88;
+        }
+
+        .checkbox.checked::after {
+            content: "✓";
+            color: black;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .exact-odd {
+            font-size: 24px !important;
+            color: #ffcc00 !important;
+        }
+
+        .mode-badge {
+            background: linear-gradient(45deg, #ff6b6b, #ff4757);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            margin: 20px 0;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .generate-btn:hover {
+            background: linear-gradient(45deg, #00cc66, #00aa44);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .history {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .history-title {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .history-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid #00ff88;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-odd {
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .history-time {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .ghost-animation {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .confidence-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00cc66);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Ghost Animation -->
+        <div class="ghost-animation">👻</div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="ghost-title">Ghost Super</div>
+            <div class="subtitle">Aviator Signal</div>
+        </div>
+
+        <!-- Signal Information -->
+        <div class="signal-info">
+            <div class="info-item">
+                <div class="checkbox" id="timeCheckbox"></div>
+                <div>
+                    <div class="info-label">Time</div>
+                    <div class="info-value" id="timeValue">12:58</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="checkbox checked" id="oddCheckbox"></div>
+                <div>
+                    <div class="info-label">Exact Odd</div>
+                    <div class="info-value exact-odd" id="oddValue">9.85X</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="checkbox" id="confidenceCheckbox"></div>
+                <div style="flex: 1;">
+                    <div class="info-label">Confidence</div>
+                    <div class="info-value" id="confidenceValue">89%</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceBar" style="width: 89%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="checkbox" id="modeCheckbox"></div>
+                <div>
+                    <div class="info-label">Mode</div>
+                    <div class="mode-badge" id="modeValue">SUPER SAFE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Generate Button -->
+        <button class="generate-btn" onclick="generateSignal()">
+            Generate Signal
+        </button>
+
+        <!-- History -->
+        <div class="history">
+            <div class="history-title">Recent Signals</div>
+            <div id="historyList">
+                <!-- History items will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let signalHistory = [];
+
+        // Initialize
+        updateTime();
+        setInterval(updateTime, 60000); // Update time every minute
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            document.getElementById('timeValue').textContent = timeString;
+        }
+
+        function generateSignal() {
+            // Generate random signal data
+            const exactOdd = (Math.random() * 15 + 1.5).toFixed(2) + "X";
+            const confidence = Math.floor(Math.random() * 20 + 80); // 80-99%
+            const modes = ["SUPER SAFE", "SAFE", "MEDIUM RISK", "HIGH RISK"];
+            const mode = modes[Math.floor(Math.random() * 2)]; // Only SUPER SAFE or SAFE
+
+            // Update display with animation
+            animateValueChange('oddValue', exactOdd);
+            animateValueChange('confidenceValue', confidence + '%');
+            document.getElementById('confidenceBar').style.width = confidence + '%';
+            document.getElementById('modeValue').textContent = mode;
+
+            // Update checkboxes with animation
+            animateCheckboxes();
+
+            // Add to history
+            addToHistory(exactOdd, confidence, mode);
+
+            // Button feedback
+            const button = document.querySelector('.generate-btn');
+            button.textContent = 'GENERATING...';
+            button.style.background = 'linear-gradient(45deg, #ffcc00, #ffaa00)';
+            
+            setTimeout(() => {
+                button.textContent = 'Generate Signal';
+                button.style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+            }, 1000);
+        }
+
+        function animateValueChange(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            element.style.transform = 'scale(1.1)';
+            element.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                element.textContent = newValue;
+                element.style.transform = 'scale(1)';
+                element.style.opacity = '1';
+            }, 300);
+        }
+
+        function animateCheckboxes() {
+            const checkboxes = [
+                'timeCheckbox',
+                'oddCheckbox', 
+                'confidenceCheckbox',
+                'modeCheckbox'
+            ];
+
+            checkboxes.forEach((checkboxId, index) => {
+                setTimeout(() => {
+                    const checkbox = document.getElementById(checkboxId);
+                    checkbox.classList.add('checked');
+                    
+                    // Keep odd checkbox always checked (as in the image)
+                    if (checkboxId === 'oddCheckbox') {
+                        setTimeout(() => {
+                            checkbox.classList.add('checked');
+                        }, 100);
+                    }
+                }, index * 200);
+            });
+
+            // Reset checkboxes after animation (except odd)
+            setTimeout(() => {
+                document.getElementById('timeCheckbox').classList.remove('checked');
+                document.getElementById('confidenceCheckbox').classList.remove('checked');
+                document.getElementById('modeCheckbox').classList.remove('checked');
+            }, 2000);
+        }
+
+        function addToHistory(odd, confidence, mode) {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+
+            const historyItem = {
+                odd: odd,
+                confidence: confidence,
+                mode: mode,
+                time: timeString
+            };
+
+            signalHistory.unshift(historyItem);
+
+            // Keep only last 5 items
+            if (signalHistory.length > 5) {
+                signalHistory.pop();
+            }
+
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+
+            signalHistory.forEach(item => {
+                const historyElement = document.createElement('div');
+                historyElement.className = 'history-item';
+                historyElement.innerHTML = `
+                    <div>
+                        <div class="history-odd">${item.odd}</div>
+                        <div class="history-time">${item.mode} • ${item.confidence}%</div>
+                    </div>
+                    <div class="history-time">${item.time}</div>
+                `;
+                historyList.appendChild(historyElement);
+            });
+        }
+
+        // Generate first signal on load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                generateSignal();
+            }, 1000);
+        });
+
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateSignal();
+            }
+        });
+    </script>
+</body>
+</html>
